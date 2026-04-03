@@ -42,6 +42,8 @@ export const signUpWithEmail = async ({
     preferredIndustry
 }: SignUpFormData) => {
     try {
+        if (!auth) throw new Error("Auth instance is not available");
+        
         console.log('[Auth] Starting sign up for:', email);
         
         // 1️⃣ Sign up user
@@ -83,6 +85,8 @@ export const signUpWithEmail = async ({
 // ------------------ SIGN IN ------------------
 export const signInWithEmail = async ({ email, password }: SignInFormData) => {
     try {
+        if (!auth) throw new Error("Auth instance is not available");
+        
         const response = await auth.api.signInEmail({ body: { email, password } });
         return { success: true, data: response };
     } catch (e) {
@@ -94,6 +98,8 @@ export const signInWithEmail = async ({ email, password }: SignInFormData) => {
 // ------------------ SIGN OUT ------------------
 export const signOut = async () => {
     try {
+        if (!auth) throw new Error("Auth instance is not available");
+        
         await auth.api.signOut({ headers: await headers() });
         return { success: true };
     } catch (e) {

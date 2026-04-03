@@ -4,15 +4,13 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 
 const Layout = async ({ children }: { children: React.ReactNode }) => {
-    const session = await auth.api.getSession({ headers: await headers() });
+    const session = auth ? await auth.api.getSession({ headers: await headers() }) : null;
 
+    // Redirect if not logged in
     if (!session?.user) redirect('/sign-in');
 
-    const user = {
-        id: session.user.id,
-        name: session.user.name,
-        email: session.user.email,
-    }
+    const { id, name, email } = session.user;
+    const user = { id, name, email };
 
     return (
         <>
@@ -25,6 +23,7 @@ const Layout = async ({ children }: { children: React.ReactNode }) => {
                 </div>
             </main>
         </>
-    )
-}
-export default Layout
+    );
+};
+
+export default Layout;
